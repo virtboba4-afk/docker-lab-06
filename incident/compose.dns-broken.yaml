@@ -1,0 +1,21 @@
+name: dns-incident
+
+services:
+  database:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_DB: app_db
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: local-dev-password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app_user -d app_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  client:
+    image: postgres:16.6-alpine
+    command: ["sh", "-c", "pg_isready -h db -p 5432 -U app_user -d app_db; sleep 3600"]
+    depends_on:
+      database:
+        condition: service_healthy

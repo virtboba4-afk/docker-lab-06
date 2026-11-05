@@ -1,0 +1,35 @@
+$ docker compose up -d --wait
+ Container database-lab-adminer-1 Healthy 
+ Container database-lab-db-1 Healthy 
+ Container database-lab-redis-1 Healthy 
+
+$ docker compose ps
+NAME                     IMAGE                      STATUS                   PORTS
+database-lab-adminer-1   adminer:4.8.1-standalone   Up 6 minutes             127.0.0.1:8085->8080/tcp
+database-lab-db-1        postgres:16.6-alpine       Up 6 minutes (healthy)   5432/tcp
+database-lab-redis-1     redis:7.4.1-alpine         Up 5 seconds (healthy)   6379/tcp
+
+$ docker volume ls --filter name=database-lab
+DRIVER    VOLUME NAME
+local     database-lab_db-data
+local     database-lab_redis-data
+
+$ docker compose exec redis redis-cli SET lab06 "redis persists"
+OK
+$ docker compose exec redis redis-cli GET lab06
+redis persists
+
+$ docker compose down; docker compose up -d --wait
+ Container database-lab-db-1 Healthy 
+$ docker compose exec redis redis-cli GET lab06   (после пересоздания)
+redis persists
+
+$ docker compose exec adminer getent hosts redis
+172.19.0.2      redis
+
+$ docker inspect --format {{.State.Health.Status}} database-lab-redis-1
+healthy
+
+$ curl -m 3 telnet://localhost:6379   (с Docker host)
+curl: (7) Failed to connect to 127.0.0.1:6379 after 2051 ms: Could not connect to server
+exit code: 7

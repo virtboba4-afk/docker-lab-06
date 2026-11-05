@@ -1,0 +1,52 @@
+$ cat .env | grep ADMINER_PORT
+ADMINER_PORT=8085
+
+$ docker compose down
+ Container database-lab-adminer-1 Stopping 
+ Container database-lab-adminer-1 Stopped 
+ Container database-lab-adminer-1 Removing 
+ Container database-lab-adminer-1 Removed 
+ Container database-lab-db-1 Stopping 
+ Container database-lab-db-1 Stopped 
+ Container database-lab-db-1 Removing 
+ Container database-lab-db-1 Removed 
+ Network database-lab_default Removing 
+ Network database-lab_default Removed 
+
+$ docker compose up -d --wait
+ Container database-lab-adminer-1 Healthy 
+ Container database-lab-db-1 Healthy 
+
+$ docker compose config | grep -A6 ports
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8080
+        published: "8085"
+        protocol: tcp
+    restart: unless-stopped
+
+$ docker compose ps
+NAME                     PORTS
+database-lab-adminer-1   127.0.0.1:8085->8080/tcp
+database-lab-db-1        5432/tcp
+
+$ curl -I http://localhost:8085
+HTTP/1.1 200 OK
+$ curl -I http://localhost:8080 (старый port)
+exit code: 7
+
+$ git status --short
+A  .env.example
+A  .gitignore
+A  compose.yaml
+A  evidence/adminer-curl.txt
+A  evidence/compose-config.txt
+A  evidence/compose-ps.txt
+A  evidence/env-port.txt
+A  evidence/logs.txt
+A  evidence/network-dns-raw.txt
+A  evidence/persistence.txt
+
+$ git check-ignore -v .env
+.gitignore:1:.env	.env

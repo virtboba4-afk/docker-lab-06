@@ -1,0 +1,4 @@
+database-lab-redis-1 172.19.0.2/16
+database-lab-db-1 172.19.0.3/16
+database-lab-adminer-1 172.19.0.4/16
+

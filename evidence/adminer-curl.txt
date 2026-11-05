@@ -1,0 +1,16 @@
+$ curl -I http://localhost:8080
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8080
+Date: Thu, 05 Nov 2026 20:27:52 GMT
+Connection: close
+X-Powered-By: PHP/7.4.33
+Set-Cookie: adminer_sid=sri9elms7670g9tuog0cq8r9ec; path=/; HttpOnly
+Set-Cookie: adminer_key=a37a296c266c1a4c2fc524d23616f041; path=/; HttpOnly; SameSite=lax
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-cache
+X-Frame-Options: deny
+X-XSS-Protection: 0
+X-Content-Type-Options: nosniff
+Referrer-Policy: origin-when-cross-origin
+Content-Security-Policy: script-src 'self' 'unsafe-inline' 'nonce-NTBiYjNiYmVkMzRlMWUzZTE5NmViMjI1MGFjZjE2M2M=' 'strict-dynamic'; connect-src 'self'; frame-src https://www.adminer.org; object-src 'none'; base-uri 'none'; form-action 'self'
+

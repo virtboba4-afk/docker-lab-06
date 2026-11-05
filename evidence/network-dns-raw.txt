@@ -1,0 +1,28 @@
+$ docker compose ps
+NAME                     IMAGE                      COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+database-lab-adminer-1   adminer:4.8.1-standalone   "entrypoint.sh php -…"   adminer   21 seconds ago   Up 14 seconds             127.0.0.1:8080->8080/tcp
+database-lab-db-1        postgres:16.6-alpine       "docker-entrypoint.s…"   db        21 seconds ago   Up 20 seconds (healthy)   5432/tcp
+
+$ docker network ls
+NETWORK ID     NAME                        DRIVER    SCOPE
+55aff62cc036   anonimchatproject_default   bridge    local
+479f4fb84a5d   bridge                      bridge    local
+c3e2cecff432   database-lab_default        bridge    local
+54fb4cf461c6   host                        host      local
+831abce17ac4   none                        null      local
+
+$ docker network inspect database-lab_default (Name, Subnet, Containers)
+Name=database-lab_default Driver=bridge Subnet=172.19.0.0/16
+database-lab-adminer-1 172.19.0.3/16
+database-lab-db-1 172.19.0.2/16
+
+$ docker compose exec adminer getent hosts db
+172.19.0.2      db
+
+$ docker compose exec db pg_isready -U app_user -d app_db
+/var/run/postgresql:5432 - accepting connections
+
+$ curl -m 3 http://localhost:5432
+curl: (7) Failed to connect to 127.0.0.1:5432 after 2048 ms: Could not connect to server
+exit code: 7
+

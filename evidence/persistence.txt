@@ -1,0 +1,57 @@
+$ psql: CREATE TABLE notes / students
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+INSERT 0 3
+ id |                  text                  
+----+----------------------------------------
+  1 | Data must survive container recreation
+(1 row)
+
+ id |     name     | group_code 
+----+--------------+------------
+  1 | Иванов Иван  | ИВТ-21
+  2 | Петрова Анна | ИВТ-21
+  3 | Сидоров Пётр | ИВТ-22
+(3 rows)
+
+
+$ docker compose down
+ Container database-lab-adminer-1 Stopping 
+ Container database-lab-adminer-1 Stopped 
+ Container database-lab-adminer-1 Removing 
+ Container database-lab-adminer-1 Removed 
+ Container database-lab-db-1 Stopping 
+ Container database-lab-db-1 Stopped 
+ Container database-lab-db-1 Removing 
+ Container database-lab-db-1 Removed 
+ Network database-lab_default Removing 
+ Network database-lab_default Removed 
+
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     database-lab_db-data
+
+$ docker compose up -d --wait
+ Container database-lab-db-1 Healthy 
+ Container database-lab-adminer-1 Healthy 
+
+$ docker compose ps
+NAME                     CREATED AT                      STATUS
+database-lab-adminer-1   2026-11-06 01:27:57 +0500 +05   Up Less than a second
+database-lab-db-1        2026-11-06 01:27:57 +0500 +05   Up 6 seconds (healthy)
+
+$ docker compose exec db psql -U app_user -d app_db -c 'SELECT * FROM notes;'
+ id |                  text                  
+----+----------------------------------------
+  1 | Data must survive container recreation
+(1 row)
+
+$ docker compose exec db psql -U app_user -d app_db -c 'SELECT * FROM students;'
+ id |     name     | group_code 
+----+--------------+------------
+  1 | Иванов Иван  | ИВТ-21
+  2 | Петрова Анна | ИВТ-21
+  3 | Сидоров Пётр | ИВТ-22
+(3 rows)
+

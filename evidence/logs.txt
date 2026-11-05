@@ -1,0 +1,19 @@
+$ docker compose logs --tail 15 db
+db-1  | 2026-11-05 20:27:33.510 UTC [42] LOG:  shutting down
+db-1  | 2026-11-05 20:27:33.513 UTC [42] LOG:  checkpoint starting: shutdown immediate
+db-1  | 2026-11-05 20:27:33.723 UTC [42] LOG:  checkpoint complete: wrote 924 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.021 s, sync=0.178 s, total=0.214 s; sync files=301, longest=0.004 s, average=0.001 s; distance=4267 kB, estimate=4267 kB; lsn=0/191AB60, redo lsn=0/191AB60
+db-1  | 2026-11-05 20:27:33.729 UTC [41] LOG:  database system is shut down
+db-1  |  done
+db-1  | server stopped
+db-1  | 
+db-1  | PostgreSQL init process complete; ready for start up.
+db-1  | 
+db-1  | 2026-11-05 20:27:33.826 UTC [1] LOG:  starting PostgreSQL 16.6 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+db-1  | 2026-11-05 20:27:33.826 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-11-05 20:27:33.826 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-11-05 20:27:33.833 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-11-05 20:27:33.841 UTC [57] LOG:  database system was shut down at 2026-11-05 20:27:33 UTC
+db-1  | 2026-11-05 20:27:33.846 UTC [1] LOG:  database system is ready to accept connections
+
+$ docker compose logs --tail 10 adminer
+adminer-1  | [Thu Nov  5 20:27:37 2026] PHP 7.4.33 Development Server (http://[::]:8080) started
